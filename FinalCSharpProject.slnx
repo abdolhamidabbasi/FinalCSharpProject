@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/" />
+  <Folder Name="/src/BusinessLayer/" />
+  <Folder Name="/src/DataLayer/" />
+  <Folder Name="/src/DataLayer/Models/" />
+  <Folder Name="/src/PresentationLayer/">
+    <Project Path="MyConsoleApp/MyConsoleApp.csproj" />
+    <Project Path="MyTopLevelProject/MyTopLevelProject.csproj" />
+    <Project Path="MyWindowsApp/MyWindowsApp.csproj" />
+  </Folder>
+</Solution>
