@@ -2,10 +2,12 @@
   <Folder Name="/src/" />
   <Folder Name="/src/BusinessLayer/" />
   <Folder Name="/src/DataLayer/" />
-  <Folder Name="/src/DataLayer/Models/" />
+  <Folder Name="/src/DataLayer/Models/">
+    <File Path="Class2.cs" />
+  </Folder>
   <Folder Name="/src/PresentationLayer/">
-    <Project Path="MyConsoleApp/MyConsoleApp.csproj" />
-    <Project Path="MyTopLevelProject/MyTopLevelProject.csproj" />
-    <Project Path="MyWindowsApp/MyWindowsApp.csproj" />
+    <Project Path="FinalCSharpProjectConsoleApp/FinalCSharpProjectConsoleApp.csproj" />
+    <Project Path="FinalCSharpProjectConsoleAppTopLevel/FinalCSharpProjectConsoleAppTopLevel.csproj" />
+    <Project Path="FinalCSharpProjectWinFormsApp/FinalCSharpProjectWinFormsApp.csproj" />
   </Folder>
 </Solution>
