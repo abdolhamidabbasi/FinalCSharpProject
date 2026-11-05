@@ -14,5 +14,14 @@ namespace FinalCSharpProject.WinFormsApp.Forms
         {
             InitializeComponent();
         }
+
+        private void loginBtn_Click(object sender, EventArgs e)
+        {
+            if(userNameTextBox.Text== "hamid" && passwordTextBox.Text =="123")
+            {
+                LayoutForm layoutForm = new LayoutForm();
+                layoutForm.Show();
+            }
+        }
     }
 }

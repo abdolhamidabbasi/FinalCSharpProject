@@ -59,14 +59,16 @@
             // ثبتنامدانشجوToolStripMenuItem
             // 
             ثبتنامدانشجوToolStripMenuItem.Name = "ثبتنامدانشجوToolStripMenuItem";
-            ثبتنامدانشجوToolStripMenuItem.Size = new Size(224, 26);
+            ثبتنامدانشجوToolStripMenuItem.Size = new Size(200, 26);
             ثبتنامدانشجوToolStripMenuItem.Text = "ثبت نام دانشجو";
+            ثبتنامدانشجوToolStripMenuItem.Click += ثبتنامدانشجوToolStripMenuItem_Click;
             // 
             // لیستدانشجویانToolStripMenuItem
             // 
             لیستدانشجویانToolStripMenuItem.Name = "لیستدانشجویانToolStripMenuItem";
-            لیستدانشجویانToolStripMenuItem.Size = new Size(224, 26);
+            لیستدانشجویانToolStripMenuItem.Size = new Size(200, 26);
             لیستدانشجویانToolStripMenuItem.Text = "لیست دانشجویان";
+            لیستدانشجویانToolStripMenuItem.Click += لیستدانشجویانToolStripMenuItem_Click;
             // 
             // ترمهاToolStripMenuItem
             // 
@@ -80,12 +82,14 @@
             ثبتترمToolStripMenuItem.Name = "ثبتترمToolStripMenuItem";
             ثبتترمToolStripMenuItem.Size = new Size(224, 26);
             ثبتترمToolStripMenuItem.Text = "ثبت ترم";
+            ثبتترمToolStripMenuItem.Click += ثبتترمToolStripMenuItem_Click;
             // 
             // لیستترمToolStripMenuItem
             // 
             لیستترمToolStripMenuItem.Name = "لیستترمToolStripMenuItem";
             لیستترمToolStripMenuItem.Size = new Size(224, 26);
             لیستترمToolStripMenuItem.Text = "لیست ترم";
+            لیستترمToolStripMenuItem.Click += لیستترمToolStripMenuItem_Click;
             // 
             // LayoutForm
             // 

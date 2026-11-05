@@ -19,5 +19,30 @@ namespace FinalCSharpProject.WinFormsApp.Forms
         {
 
         }
+
+        private void ثبتنامدانشجوToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            RegisterUserForm registerUserForm = new RegisterUserForm();
+            registerUserForm.Show();
+        }
+
+        private void لیستدانشجویانToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            UserListForm userListForm = new UserListForm();
+            userListForm.Show();
+        }
+
+        private void ثبتترمToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            AddTermForm addTermForm = new AddTermForm();
+            addTermForm.Show();
+        }
+
+        private void لیستترمToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            TermListForm termListForm = new TermListForm();
+            termListForm.Show();
+        }
     }
 }
+

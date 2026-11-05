@@ -57,6 +57,7 @@
             loginBtn.TabIndex = 2;
             loginBtn.Text = "ورود";
             loginBtn.UseVisualStyleBackColor = true;
+            loginBtn.Click += loginBtn_Click;
             // 
             // label1
             // 
