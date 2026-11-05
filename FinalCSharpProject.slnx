@@ -1,13 +1,14 @@
 <Solution>
   <Folder Name="/src/" />
-  <Folder Name="/src/BusinessLayer/" />
-  <Folder Name="/src/DataLayer/" />
-  <Folder Name="/src/DataLayer/Models/">
-    <File Path="Class2.cs" />
+  <Folder Name="/src/BusinessLayer/">
+    <Project Path="FinalCSharpProject.BusinessLayer/FinalCSharpProject.BusinessLayer.csproj" />
+  </Folder>
+  <Folder Name="/src/DataLayer/">
+    <Project Path="FinalCSharpProject.DataLayer/FinalCSharpProject.DataLayer.csproj" />
   </Folder>
   <Folder Name="/src/PresentationLayer/">
-    <Project Path="FinalCSharpProjectConsoleApp/FinalCSharpProjectConsoleApp.csproj" />
-    <Project Path="FinalCSharpProjectConsoleAppTopLevel/FinalCSharpProjectConsoleAppTopLevel.csproj" />
-    <Project Path="FinalCSharpProjectWinFormsApp/FinalCSharpProjectWinFormsApp.csproj" />
+    <Project Path="FinalCSharpProject.ConsoleApp/FinalCSharpProject.ConsoleApp.csproj" />
+    <Project Path="FinalCSharpProject.ConsoleAppTopLevel/FinalCSharpProject.ConsoleAppTopLevel.csproj" />
+    <Project Path="FinalCSharpProject.WinFormsApp/FinalCSharpProject.WinFormsApp.csproj" />
   </Folder>
 </Solution>
