@@ -12,4 +12,10 @@
     <ProjectReference Include="..\FinalCSharpProject.BusinessLayer\FinalCSharpProject.BusinessLayer.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <None Update="Files\Configs\logins.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
 </Project>
