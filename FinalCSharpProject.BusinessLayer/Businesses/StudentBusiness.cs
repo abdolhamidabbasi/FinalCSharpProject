@@ -106,11 +106,10 @@ public partial class StudentBusiness
             finally
             {
                 connection.Close();
-
             }
             return students;
         }
-        return students;
+       // return students;
     }
 
 }

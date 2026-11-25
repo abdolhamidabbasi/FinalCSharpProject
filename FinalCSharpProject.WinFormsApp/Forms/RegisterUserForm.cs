@@ -38,7 +38,7 @@ namespace FinalCSharpProject.WinFormsApp.Forms
             };
             StudentBusiness studentBusiness = new StudentBusiness();
             studentBusiness.RegisterByAdmin(dto);
-            userDataGridView.DataSource = studentBusiness.GetStudents;
+            userDataGridView.DataSource = studentBusiness.GetStudents();
             firstNameTextBox.Clear();
             lastNameTextBox.Clear();
             mobileNumberTextBox.Clear();
