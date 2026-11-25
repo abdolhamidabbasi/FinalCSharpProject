@@ -1,4 +1,9 @@
 <Solution>
+  <Folder Name="/database/" />
+  <Folder Name="/database/tables/" />
+  <Folder Name="/Solution Items/">
+    <File Path=".editorconfig" />
+  </Folder>
   <Folder Name="/src/" />
   <Folder Name="/src/BusinessLayer/">
     <Project Path="FinalCSharpProject.BusinessLayer/FinalCSharpProject.BusinessLayer.csproj" />

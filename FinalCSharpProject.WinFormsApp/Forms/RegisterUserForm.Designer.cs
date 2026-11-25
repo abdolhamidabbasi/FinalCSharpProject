@@ -39,6 +39,10 @@
             label3 = new Label();
             label4 = new Label();
             userDataGridView = new DataGridView();
+            mockDataBtn = new Button();
+            dBDataBtn = new Button();
+            label5 = new Label();
+            birthDateTimePicker = new DateTimePicker();
             ((System.ComponentModel.ISupportInitialize)userDataGridView).BeginInit();
             SuspendLayout();
             // 
@@ -46,33 +50,33 @@
             // 
             firstNameTextBox.Location = new Point(132, 23);
             firstNameTextBox.Name = "firstNameTextBox";
-            firstNameTextBox.Size = new Size(206, 27);
+            firstNameTextBox.Size = new Size(250, 27);
             firstNameTextBox.TabIndex = 0;
             // 
             // lastNameTextBox
             // 
             lastNameTextBox.Location = new Point(132, 67);
             lastNameTextBox.Name = "lastNameTextBox";
-            lastNameTextBox.Size = new Size(206, 27);
+            lastNameTextBox.Size = new Size(250, 27);
             lastNameTextBox.TabIndex = 1;
             // 
             // mobileNumberTextBox
             // 
             mobileNumberTextBox.Location = new Point(132, 111);
             mobileNumberTextBox.Name = "mobileNumberTextBox";
-            mobileNumberTextBox.Size = new Size(206, 27);
+            mobileNumberTextBox.Size = new Size(250, 27);
             mobileNumberTextBox.TabIndex = 2;
             // 
             // nationalCodeTextBox
             // 
             nationalCodeTextBox.Location = new Point(132, 156);
             nationalCodeTextBox.Name = "nationalCodeTextBox";
-            nationalCodeTextBox.Size = new Size(206, 27);
+            nationalCodeTextBox.Size = new Size(250, 27);
             nationalCodeTextBox.TabIndex = 3;
             // 
             // userSearchBtn
             // 
-            userSearchBtn.Location = new Point(244, 200);
+            userSearchBtn.Location = new Point(288, 253);
             userSearchBtn.Name = "userSearchBtn";
             userSearchBtn.Size = new Size(94, 29);
             userSearchBtn.TabIndex = 4;
@@ -81,7 +85,7 @@
             // 
             // userCreationBtn
             // 
-            userCreationBtn.Location = new Point(132, 200);
+            userCreationBtn.Location = new Point(132, 253);
             userCreationBtn.Name = "userCreationBtn";
             userCreationBtn.Size = new Size(94, 29);
             userCreationBtn.TabIndex = 5;
@@ -128,17 +132,56 @@
             // userDataGridView
             // 
             userDataGridView.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            userDataGridView.Location = new Point(357, 23);
+            userDataGridView.Location = new Point(428, 12);
             userDataGridView.Name = "userDataGridView";
             userDataGridView.RowHeadersWidth = 51;
-            userDataGridView.Size = new Size(860, 386);
+            userDataGridView.Size = new Size(932, 386);
             userDataGridView.TabIndex = 10;
+            // 
+            // mockDataBtn
+            // 
+            mockDataBtn.Location = new Point(132, 302);
+            mockDataBtn.Name = "mockDataBtn";
+            mockDataBtn.Size = new Size(250, 29);
+            mockDataBtn.TabIndex = 11;
+            mockDataBtn.Text = "فراخوانی از فایل";
+            mockDataBtn.UseVisualStyleBackColor = true;
+            mockDataBtn.Click += mockDataBtn_Click;
+            // 
+            // dBDataBtn
+            // 
+            dBDataBtn.Location = new Point(132, 348);
+            dBDataBtn.Name = "dBDataBtn";
+            dBDataBtn.Size = new Size(250, 29);
+            dBDataBtn.TabIndex = 12;
+            dBDataBtn.Text = "DB فراخوانی از";
+            dBDataBtn.UseVisualStyleBackColor = true;
+            // 
+            // label5
+            // 
+            label5.AutoSize = true;
+            label5.Location = new Point(43, 202);
+            label5.Name = "label5";
+            label5.Size = new Size(69, 20);
+            label5.TabIndex = 14;
+            label5.Text = "تاریخ تولد";
+            // 
+            // birthDateTimePicker
+            // 
+            birthDateTimePicker.Location = new Point(132, 197);
+            birthDateTimePicker.Name = "birthDateTimePicker";
+            birthDateTimePicker.Size = new Size(250, 27);
+            birthDateTimePicker.TabIndex = 15;
             // 
             // RegisterUserForm
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1246, 450);
+            ClientSize = new Size(1405, 510);
+            Controls.Add(birthDateTimePicker);
+            Controls.Add(label5);
+            Controls.Add(dBDataBtn);
+            Controls.Add(mockDataBtn);
             Controls.Add(userDataGridView);
             Controls.Add(label4);
             Controls.Add(label3);
@@ -170,5 +213,9 @@
         private Label label3;
         private Label label4;
         private DataGridView userDataGridView;
+        private Button mockDataBtn;
+        private Button dBDataBtn;
+        private Label label5;
+        private DateTimePicker birthDateTimePicker;
     }
 }

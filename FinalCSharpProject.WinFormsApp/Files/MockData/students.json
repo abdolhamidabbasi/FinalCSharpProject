@@ -1,0 +1,20 @@
+[
+  {
+    "FirstName": "حمید",
+    "LastName": "عباسی",
+    "MobileNumber": "09121112231",
+    "NationalCode": "1111111111"  
+  },
+  {
+    "FirstName": "علی",
+    "LastName": "محمدی",
+    "MobileNumber": "09121112232",
+    "NationalCode": "2111111111"
+  },
+  {
+    "FirstName": "مرضیه",
+    "LastName": "اسماعیلی",
+    "MobileNumber": "09121112233",
+    "NationalCode": "3111111111"
+  }
+]

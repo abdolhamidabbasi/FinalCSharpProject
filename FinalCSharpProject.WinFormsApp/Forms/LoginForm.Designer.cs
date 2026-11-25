@@ -41,6 +41,7 @@
             userNameTextBox.Name = "userNameTextBox";
             userNameTextBox.Size = new Size(185, 27);
             userNameTextBox.TabIndex = 0;
+            userNameTextBox.Text = "hamid";
             // 
             // passwordTextBox
             // 
@@ -48,6 +49,7 @@
             passwordTextBox.Name = "passwordTextBox";
             passwordTextBox.Size = new Size(185, 27);
             passwordTextBox.TabIndex = 1;
+            passwordTextBox.Text = "123";
             // 
             // loginBtn
             // 

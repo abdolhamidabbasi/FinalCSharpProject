@@ -1,0 +1,161 @@
+﻿using FinalCSharpProject.BusinessLayer.Dtos;
+using FinalCSharpProject.DataLayer.Enum;
+using FinalCSharpProject.DataLayer.Models;
+using Microsoft.Data.SqlClient;
+using System;
+
+
+namespace FinalCSharpProject.BusinessLayer.Businesses;
+
+public partial class StudentBusiness
+{
+    string connectionString = "Data Source=DESKTOP-3CMU10K;Database=FinalCSharpProjectDB;Integrated Security=True;Persist Security Info=False;Pooling=False;" +
+        "MultipleActiveResultSets=False;Encrypt=True;TrustServerCertificate=True;Application Name=\"SQL Server Management Studio\";Command Timeout=0";
+    //obj , file , database
+
+    // List<Student> students { get; set; }
+
+    private static List<Student> students = new List<Student>();
+
+    //Register
+    public bool Register(RegisterDto dto)
+    {
+        Student st = new Student(dto.firstName, dto.lastName, dto.mobileNumber, dto.nationalCode);
+        students.Add(st);
+        using (SqlConnection connection = new SqlConnection(connectionString))
+        {
+            try
+            {
+                connection.Open();
+
+
+                // Create a SQL command to insert a new person record
+                string query = $"INSERT INTO dbo.Student([Name],LastName,MobileNumber,NationalCode,BirthDate,LastDocument) " +
+                                "VALUES(@Name, @LastName ,@MobileNumber, @NationalCode, @BirthDate, @LastDocument)";
+
+                SqlCommand command = new SqlCommand(query, connection);
+
+                // Add parameters to the SQL command
+                command.Parameters.AddWithValue("@Name", st.FirstName);
+                command.Parameters.AddWithValue("@LastName", st.LastName);
+                command.Parameters.AddWithValue("@MobileNumber", st.MobileNumber);
+                command.Parameters.AddWithValue("@NationalCode", st.NationalCode);
+                command.Parameters.AddWithValue("@BirthDate", st.BirthDate);
+                command.Parameters.AddWithValue("@LastDocument", st.LastDocument);
+
+                // Execute the insert query
+                int rowsAffected = command.ExecuteNonQuery();
+
+                return rowsAffected > 0;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error: {ex.Message}");
+                return false;
+            }
+            finally
+            {
+                connection.Close();
+            }
+        }
+    }
+
+
+    public List<Student> GetStudents()
+    {
+        //Read From DB
+
+        //Connection to Db
+        List<Student> students = new List<Student>();
+
+        using (SqlConnection connection = new SqlConnection(connectionString))
+        {
+            try
+            {
+                connection.Open();
+
+                // Create a SQL command to select data from the table
+                string query = $"select * from dbo.Student";
+                SqlCommand command = new SqlCommand(query, connection);
+
+                // Create a data reader to fetch the data
+                SqlDataReader reader = command.ExecuteReader();
+
+                // Read data and map it to Person objects
+                while (reader.Read())
+                {
+                    Student st = new Student
+                    {
+                        Id = (int)reader["Id"],
+                        FirstName = reader["FirstName"].ToString(),
+                        LastName = reader["LastName"].ToString(),
+                        MobileNumber = reader["MobileNumber"].ToString(),
+                        NationalCode = reader["NationalCode"].ToString(),
+                        BirthDate = DateTime.Parse(reader["BirthDate"].ToString()),
+                        LastDocument = (LastDocumentTypes)reader["LastDocument"],
+                    };
+
+                    students.Add(st);
+                }
+
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error: {ex.Message}");
+            }
+            finally
+            {
+                connection.Close();
+
+            }
+            return students;
+        }
+        return students;
+    }
+
+}
+//using FinalCSharpProject.BusinessLayer.Dtos;
+//using FinalCSharpProject.DataLayer.Models;
+//using System;
+//using System.Collections.Generic;
+//using System.Text;
+
+//namespace FinalCSharpProject.BusinessLayer.Businesses
+//{
+//    public class StudentBusiness
+//    {
+//        public bool Register(string firstName, string lastName, string mobileNumber, string nationalCode)
+//        {
+//            bool isSuccessfullRegistration = false;
+//            List<Student> students = new List<Student>();
+//            Student st = new Student(firstName, lastName, mobileNumber, nationalCode);
+//            students.Add(st);
+//            isSuccessfullRegistration = true;
+//            if (isSuccessfullRegistration)
+//            {
+//                NotifyManager();
+//            }
+
+//            return isSuccessfullRegistration; //???
+//        }
+
+//        public bool RegisterByAdmin(RegisterStudentByAdminDto dto)
+//        {
+//            bool isSuccessfullRegistration = false;
+//            List<Student> students = new List<Student>();
+//            Student st = new Student(dto.firstName, dto.lastName, dto.mobileNumber, dto.nationalCode);
+//            students.Add(st);
+//            isSuccessfullRegistration = true;
+//            if (isSuccessfullRegistration)
+//            {
+//                NotifyManager();
+//            }
+//            return isSuccessfullRegistration;
+//        }
+
+//        private void NotifyManager()
+//        {
+
+//        }
+//    }
+//}

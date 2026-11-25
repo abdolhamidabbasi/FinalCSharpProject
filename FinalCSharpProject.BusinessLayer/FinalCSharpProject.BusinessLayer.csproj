@@ -7,11 +7,12 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\FinalCSharpProject.DataLayer\FinalCSharpProject.DataLayer.csproj" />
+    <PackageReference Include="Microsoft.Data.SqlClient" Version="7.1.2" />
+	<PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Businesses\" />
+    <ProjectReference Include="..\FinalCSharpProject.DataLayer\FinalCSharpProject.DataLayer.csproj" />
   </ItemGroup>
 
 </Project>

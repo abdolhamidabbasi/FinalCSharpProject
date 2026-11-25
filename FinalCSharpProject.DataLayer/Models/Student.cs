@@ -1,4 +1,5 @@
-﻿using System;
+﻿using FinalCSharpProject.DataLayer.Enum;
+using System;
 using System.Collections.Generic;
 using System.Text;
 using System.Xml.Linq;
@@ -20,8 +21,7 @@ namespace FinalCSharpProject.DataLayer.Models
         }
 
         //this vs base
-        public Student(string firstName, string lastName, string mobileNumber, string nationalCode, DateTime birthDate) :
-            this(firstName, lastName, mobileNumber, nationalCode)
+        public Student(string firstName, string lastName, string mobileNumber, string nationalCode, DateTime birthDate): this (firstName, lastName, mobileNumber, nationalCode)
         {
             if (birthDate == DateTime.MinValue)
                 throw new Exception("لطفا تاریخ تولد را به صورت کامل و صحیح وارد نمایید.");
@@ -37,7 +37,8 @@ namespace FinalCSharpProject.DataLayer.Models
 
         //property
 
-        public string LastDocument { get; set; }
+        public LastDocumentTypes LastDocument { get; set; }
+
 
         public void Register()
         {
