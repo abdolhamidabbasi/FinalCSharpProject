@@ -16,6 +16,7 @@ namespace FinalCSharpProject.WinFormsApp.Forms
     public partial class RegisterUserForm : Form
     {
         StudentBusiness studentBusiness = new();
+
         public RegisterUserForm()
         {
             InitializeComponent();
@@ -66,6 +67,20 @@ namespace FinalCSharpProject.WinFormsApp.Forms
             List<Student> students = JsonConvert.DeserializeObject<List<Student>>(json);
             userDataGridView.DataSource = students;
         }
-
+        private Student currentStudent=null;
+        private void userDataGridView_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if(e.RowIndex>=0)
+            {
+                var row = userDataGridView.Rows[e.RowIndex];
+                var id = (int)row.Cells["Id"].Value;
+                currentStudent = studentBusiness.GetById(id);
+                firstNameTextBox.Text = currentStudent.FirstName;
+                lastNameTextBox.Text = currentStudent.LastName;
+                mobileNumberTextBox.Text = currentStudent.MobileNumber;
+                nationalCodeTextBox.Text = currentStudent.NationalCode;
+                birthDateTimePicker.Value = currentStudent.BirthDate;
+            }
+        }
     }
 }

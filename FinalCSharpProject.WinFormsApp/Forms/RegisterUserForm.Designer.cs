@@ -40,7 +40,6 @@
             label4 = new Label();
             userDataGridView = new DataGridView();
             mockDataBtn = new Button();
-            dBDataBtn = new Button();
             label5 = new Label();
             birthDateTimePicker = new DateTimePicker();
             ((System.ComponentModel.ISupportInitialize)userDataGridView).BeginInit();
@@ -137,6 +136,7 @@
             userDataGridView.RowHeadersWidth = 51;
             userDataGridView.Size = new Size(932, 386);
             userDataGridView.TabIndex = 10;
+            userDataGridView.CellClick += userDataGridView_CellClick;
             // 
             // mockDataBtn
             // 
@@ -147,15 +147,6 @@
             mockDataBtn.Text = "فراخوانی از فایل";
             mockDataBtn.UseVisualStyleBackColor = true;
             mockDataBtn.Click += mockDataBtn_Click;
-            // 
-            // dBDataBtn
-            // 
-            dBDataBtn.Location = new Point(132, 348);
-            dBDataBtn.Name = "dBDataBtn";
-            dBDataBtn.Size = new Size(250, 29);
-            dBDataBtn.TabIndex = 12;
-            dBDataBtn.Text = "DB فراخوانی از";
-            dBDataBtn.UseVisualStyleBackColor = true;
             // 
             // label5
             // 
@@ -180,7 +171,6 @@
             ClientSize = new Size(1405, 510);
             Controls.Add(birthDateTimePicker);
             Controls.Add(label5);
-            Controls.Add(dBDataBtn);
             Controls.Add(mockDataBtn);
             Controls.Add(userDataGridView);
             Controls.Add(label4);
@@ -214,7 +204,6 @@
         private Label label4;
         private DataGridView userDataGridView;
         private Button mockDataBtn;
-        private Button dBDataBtn;
         private Label label5;
         private DateTimePicker birthDateTimePicker;
     }

@@ -29,10 +29,10 @@ namespace FinalCSharpProject.DataLayer.Models
             BirthDate = birthDate;
         }
 
-        public string GetInfo()
-        {
-            return $"دانشجویی با نام: {FirstName} و نام خانوادگی: {LastName} ثبت شده است.";
-        }
+        //public string GetInfo()
+        //{
+        //    return $"دانشجویی با نام: {FirstName} و نام خانوادگی: {LastName} ثبت شده است.";
+        //}
 
 
         //property

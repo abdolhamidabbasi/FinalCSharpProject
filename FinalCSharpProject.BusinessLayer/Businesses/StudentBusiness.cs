@@ -50,7 +50,7 @@ public partial class StudentBusiness
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error: {ex.Message}");
+                Console.WriteLine($"Error: {ex.Message}");      
                 return false;
             }
             finally
@@ -111,6 +111,50 @@ public partial class StudentBusiness
         }
        // return students;
     }
+
+    public Student GetById(int id)
+    {
+        Student student = new Student();
+
+        using (SqlConnection connection = new SqlConnection(connectionString))
+        {
+            try
+            {
+                connection.Open();
+
+                // Create a SQL command to select data from the table
+                string query = $"SELECT * FROM dbo.Student WHERE Id = {id}";
+                SqlCommand command = new SqlCommand(query, connection);
+                // Create a data reader to fetch the data
+                SqlDataReader reader = command.ExecuteReader();
+
+                // Read data and map it to Person objects
+                if (reader.Read())
+                {
+                    student.Id = int.Parse(reader["Id"].ToString());
+                    student.FirstName = reader["FirstName"].ToString();
+                    student.LastName = reader["LastName"].ToString();
+                    student.MobileNumber = reader["MobileNumber"].ToString();
+                    student.NationalCode = reader["NationalCode"].ToString();
+                    student.BirthDate = DateTime.Parse(reader["BirthDate"].ToString());
+                    student.LastDocument = (LastDocumentTypes)reader["LastDocument"];
+                }
+                 
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error: {ex.Message}");
+            }
+            finally
+            {
+                connection.Close();
+
+            }
+            return student;
+        }
+        //return student;
+    }
+
 
 }
 //using FinalCSharpProject.BusinessLayer.Dtos;
