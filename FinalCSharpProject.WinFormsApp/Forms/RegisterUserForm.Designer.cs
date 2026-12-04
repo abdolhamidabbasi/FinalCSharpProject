@@ -42,6 +42,9 @@
             mockDataBtn = new Button();
             label5 = new Label();
             birthDateTimePicker = new DateTimePicker();
+            editBtn = new Button();
+            logicalDelBtn = new Button();
+            physicalDelBtn = new Button();
             ((System.ComponentModel.ISupportInitialize)userDataGridView).BeginInit();
             SuspendLayout();
             // 
@@ -164,11 +167,44 @@
             birthDateTimePicker.Size = new Size(250, 27);
             birthDateTimePicker.TabIndex = 15;
             // 
+            // editBtn
+            // 
+            editBtn.Location = new Point(132, 348);
+            editBtn.Name = "editBtn";
+            editBtn.Size = new Size(250, 29);
+            editBtn.TabIndex = 16;
+            editBtn.Text = "ویرایش";
+            editBtn.UseVisualStyleBackColor = true;
+            editBtn.Click += editBtn_Click;
+            // 
+            // logicalDelBtn
+            // 
+            logicalDelBtn.Location = new Point(132, 394);
+            logicalDelBtn.Name = "logicalDelBtn";
+            logicalDelBtn.Size = new Size(250, 29);
+            logicalDelBtn.TabIndex = 17;
+            logicalDelBtn.Text = "حذف منطقی";
+            logicalDelBtn.UseVisualStyleBackColor = true;
+            logicalDelBtn.Click += logicalDelBtn_Click;
+            // 
+            // physicalDelBtn
+            // 
+            physicalDelBtn.Location = new Point(132, 441);
+            physicalDelBtn.Name = "physicalDelBtn";
+            physicalDelBtn.Size = new Size(250, 29);
+            physicalDelBtn.TabIndex = 18;
+            physicalDelBtn.Text = "حذف فیزیکی";
+            physicalDelBtn.UseVisualStyleBackColor = true;
+            physicalDelBtn.Click += physicalDelBtn_Click;
+            // 
             // RegisterUserForm
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1405, 510);
+            Controls.Add(physicalDelBtn);
+            Controls.Add(logicalDelBtn);
+            Controls.Add(editBtn);
             Controls.Add(birthDateTimePicker);
             Controls.Add(label5);
             Controls.Add(mockDataBtn);
@@ -206,5 +242,8 @@
         private Button mockDataBtn;
         private Label label5;
         private DateTimePicker birthDateTimePicker;
+        private Button editBtn;
+        private Button logicalDelBtn;
+        private Button physicalDelBtn;
     }
 }

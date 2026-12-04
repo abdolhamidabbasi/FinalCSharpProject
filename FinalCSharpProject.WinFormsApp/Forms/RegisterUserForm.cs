@@ -67,10 +67,10 @@ namespace FinalCSharpProject.WinFormsApp.Forms
             List<Student> students = JsonConvert.DeserializeObject<List<Student>>(json);
             userDataGridView.DataSource = students;
         }
-        private Student currentStudent=null;
+        private Student currentStudent = null;
         private void userDataGridView_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-            if(e.RowIndex>=0)
+            if (e.RowIndex >= 0)
             {
                 var row = userDataGridView.Rows[e.RowIndex];
                 var id = (int)row.Cells["Id"].Value;
@@ -81,6 +81,30 @@ namespace FinalCSharpProject.WinFormsApp.Forms
                 nationalCodeTextBox.Text = currentStudent.NationalCode;
                 birthDateTimePicker.Value = currentStudent.BirthDate;
             }
+        }
+
+        private void editBtn_Click(object sender, EventArgs e)
+        {
+            Student student = new Student()
+            {
+                FirstName = firstNameTextBox.Text,
+                LastName = lastNameTextBox.Text,
+                Id = currentStudent.Id,
+            };
+            studentBusiness.UbdateStudent(currentStudent.Id, firstNameTextBox.Text, lastNameTextBox.Text);
+            userDataGridView.DataSource = studentBusiness.GetStudents();
+        }
+
+        private void physicalDelBtn_Click(object sender, EventArgs e)
+        {
+            studentBusiness.DeleteStudent(currentStudent.Id);
+            userDataGridView.DataSource = studentBusiness.GetStudents();
+        }
+
+        private void logicalDelBtn_Click(object sender, EventArgs e)
+        {
+            studentBusiness.hideStudent(currentStudent.Id);
+            userDataGridView.DataSource = studentBusiness.GetStudents();
         }
     }
 }
