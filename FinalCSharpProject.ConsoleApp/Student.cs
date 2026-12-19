@@ -15,5 +15,4 @@ namespace FinalCSharpProject.ConsoleApp
         public int[]? Age { get; set; } = new int[2];
         public Guid[] Id { get; set; } = new Guid[2];
     }
-
 }
