@@ -4,7 +4,9 @@
   <Folder Name="/Solution Items/">
     <File Path=".editorconfig" />
   </Folder>
-  <Folder Name="/src/" />
+  <Folder Name="/src/">
+    <Project Path="MyWebApplication/MyWebApplication.csproj" Id="57a0b733-857c-4bd4-a5fd-9328927bb59a" />
+  </Folder>
   <Folder Name="/src/BusinessLayer/">
     <Project Path="FinalCSharpProject.BusinessLayer/FinalCSharpProject.BusinessLayer.csproj" />
   </Folder>

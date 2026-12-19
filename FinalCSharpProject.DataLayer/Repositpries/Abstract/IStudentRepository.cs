@@ -4,7 +4,7 @@ using System.Text;
 
 namespace FinalCSharpProject.DataLayer.Repositpries.Abstract
 {
-    internal interface StudentRepository
+    internal class IStudentRepository
     {
     }
 }
